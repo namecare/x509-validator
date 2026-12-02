@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.4.0] - 2026-12-02
+
+### Changed
+- `rust_crypto` backend: moved from the `rsa` 0.10.0-rc.20 release candidate
+  to the stable `rsa` 0.10.0 (now with the `pkcs1v15` feature), and bumped
+  `sha2` to 0.11.3.
+- Updated dependencies to their latest versions.
+
+### Internal
+- The benchmark `compare` crate no longer pulls in `rsa` 0.9, so
+  `cargo deny` runs with no advisory ignores (RUSTSEC-2023-0071 and
+  RUSTSEC-2026-0387 dropped from `deny.toml`).
+- CI pins macOS runners to `macos-15`.
+
 ## [0.3.2] - 2026-11-04
 
 ### Changed
