@@ -72,11 +72,11 @@ impl SignatureVerifier for RustCrypto {
 }
 
 impl RustCrypto {
-    fn rsa_public_key(spki_der: &[u8]) -> Result<rsa::RsaPublicKey, CryptoError> {
+    fn rsa_public_key(spki_der: &[u8]) -> Result<rsa::PublicKey, CryptoError> {
         use rsa::pkcs8::DecodePublicKey;
         use rsa::traits::PublicKeyParts;
 
-        let key = rsa::RsaPublicKey::from_public_key_der(spki_der)
+        let key = rsa::PublicKey::from_public_key_der(spki_der)
             .map_err(|e| CryptoError::InvalidKey(e.to_string()))?;
 
         let modulus_bytes = key.size();
@@ -306,7 +306,7 @@ mod tests {
 
         let der = PKCS8_DER.get_or_init(|| {
             let mut rng = rand::rng();
-            let private_key = rsa::RsaPrivateKey::new(&mut rng, 2048).expect("generate RSA key");
+            let private_key = rsa::PrivateKey::new(&mut rng, 2048).expect("generate RSA key");
             private_key
                 .to_pkcs8_der()
                 .expect("encode PKCS#8")
@@ -356,8 +356,7 @@ mod tests {
         let mut rng = rand::rng();
         // `new` refuses to generate below 1024 bits, but the undersized keys are exactly what the
         // size bound needs to be handed, so bypass the generator's own guard here.
-        let private_key =
-            rsa::RsaPrivateKey::new_unchecked(&mut rng, bits).expect("generate RSA key");
+        let private_key = rsa::PrivateKey::new_unchecked(&mut rng, bits).expect("generate RSA key");
         private_key
             .to_public_key()
             .to_public_key_der()

@@ -10,22 +10,10 @@ workspace = true
 
 [dependencies]
 x509-validator = { workspace = true, features = ["aws_lc"] }
-
-# Certificates to validate. The examples that need a chain shaped a particular
-# way generate one; the rest read real DER from `mocks/`.
 rcgen.workspace = true
-
-# The platform trust store, for the examples that validate against the public
-# web PKI. This is where a real application gets its roots.
-rustls-native-certs = "0.8"
-
-# `x5c` chains arrive base64-encoded inside a JWS header.
-base64 = "0.23"
-
-# Backs the `custom_crypto_backend` example. Not a dependency of
-# x509-validator itself — the point of that example is that a backend is
-# something a caller supplies, from whichever library they already link.
-openssl = "0.10"
+rustls-native-certs = "0.8.5"
+base64 = "0.23.1"
+openssl = "0.10.82"
 
 [[example]]
 name = "apple_x5c"

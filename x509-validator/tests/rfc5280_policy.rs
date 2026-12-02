@@ -963,7 +963,7 @@ mod conformance {
                     ));
             };
 
-            let permitted_subtree = subtree.clone();
+            let permitted_subtree = subtree;
             let permitted = move |params: &mut CertificateParams| {
                 params
                     .custom_extensions
