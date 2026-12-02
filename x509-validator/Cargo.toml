@@ -29,7 +29,7 @@ aws-lc-rs = { workspace = true, optional = true, features = ["aws-lc-sys"] }
 ring = { workspace = true, optional = true, features = ["alloc"] }
 
 # Cryptography - RustCrypto backend (optional)
-rsa = { workspace = true, optional = true, features = ["encoding"] }
+rsa = { workspace = true, optional = true, features = ["encoding", "pkcs1v15"] }
 p256 = { workspace = true, features = ["ecdsa", "precomputed-tables", "std"], optional = true }
 p384 = { workspace = true, features = ["ecdsa", "precomputed-tables", "std"], optional = true }
 ed25519-dalek = { workspace = true, optional = true, features = ["fast"] }

@@ -104,10 +104,10 @@ pub fn algorithm_der(algorithm: &AlgorithmIdentifier<'_>) -> Option<Vec<u8>> {
 /// An RSA key pair of `bits`
 fn rsa_key_pair(bits: usize) -> KeyPair {
     use rsa::pkcs8::EncodePrivateKey;
-    use rsa::RsaPrivateKey;
+    use rsa::PrivateKey;
 
     let mut rng = rand::rng();
-    let private_key = RsaPrivateKey::new(&mut rng, bits).expect("generate RSA key");
+    let private_key = PrivateKey::new(&mut rng, bits).expect("generate RSA key");
     let pkcs8 = private_key
         .to_pkcs8_der()
         .expect("encode PKCS#8");
